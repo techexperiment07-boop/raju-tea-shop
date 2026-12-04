@@ -1,9 +1,8 @@
 import { useRef, useEffect } from 'react'
 import { useTexture } from '@react-three/drei'
 import * as THREE from 'three'
-import gsap from 'gsap'
 
-export default function ShopExterior({ isInside, timeline }: { isInside: boolean, timeline: React.MutableRefObject<gsap.core.Timeline | null> }) {
+export default function ShopExterior({ isInside, timeline }: { isInside: boolean, timeline: React.MutableRefObject<any> }) {
   const shutterRef = useRef<THREE.Group>(null)
   const billboardTexture = useTexture('/photo5.jpg')
 
