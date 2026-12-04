@@ -6,7 +6,8 @@ import gsap from 'gsap'
 export default function ShopExterior({ isInside, timeline }: { isInside: boolean, timeline: React.MutableRefObject<gsap.core.Timeline | null> }) {
   const shutterRef = useRef<THREE.Group>(null)
   
-  const billboardTexture = useTexture('/photo5.jpg.jpg')
+  // Clean filename
+  const billboardTexture = useTexture('/photo5.jpg')
 
   useEffect(() => {
     if (!timeline.current || !shutterRef.current) return
@@ -34,7 +35,7 @@ export default function ShopExterior({ isInside, timeline }: { isInside: boolean
         <meshStandardMaterial color="#444" metalness={0.8} />
       </mesh>
 
-      {/* Interior Walls (Exterior view) */}
+      {/* Interior Walls */}
       <mesh position={[-2, 1.5, -0.5]} receiveShadow>
         <boxGeometry args={[0.2, 3, 3]} />
         <meshStandardMaterial color="#d4c3b3" />

@@ -60,13 +60,14 @@ export default function UIOverlay({ onClose }: { onClose: () => void }) {
           <div style={{ maxWidth: '1000px', margin: '0 auto' }}>
             <h2 style={{ fontSize: '2rem', marginBottom: '20px' }}>Photo Gallery</h2>
             <div style={{ display: 'grid', gridTemplateColumns: 'repeat(auto-fill, minmax(250px, 1fr))', gap: '15px' }}>
-              <img src="/photo1.jpg.jpg" alt="Shop" style={imgStyle} />
-              <img src="/photo2.jpg.jpg" alt="Shop" style={imgStyle} />
-              <img src="/photo3.jpg.jpg" alt="Shop" style={imgStyle} />
-              <img src="/photo4.jpg.jpg" alt="Shop" style={imgStyle} />
-              <img src="/photo5.jpg.jpg" alt="Shop" style={imgStyle} />
-              <img src="/photo6.jpg.jpg" alt="Shop" style={imgStyle} />
-              <img src="/photo7.jpg.jpg" alt="Shop" style={imgStyle} />
+              {/* Clean filenames */}
+              <img src="/photo1.jpg" alt="Shop" style={imgStyle} />
+              <img src="/photo2.jpg" alt="Shop" style={imgStyle} />
+              <img src="/photo3.jpg" alt="Shop" style={imgStyle} />
+              <img src="/photo4.jpg" alt="Shop" style={imgStyle} />
+              <img src="/photo5.jpg" alt="Shop" style={imgStyle} />
+              <img src="/photo6.jpg" alt="Shop" style={imgStyle} />
+              <img src="/photo7.jpg" alt="Shop" style={imgStyle} />
             </div>
           </div>
         )}
@@ -76,13 +77,9 @@ export default function UIOverlay({ onClose }: { onClose: () => void }) {
             <h2 style={{ fontSize: '2rem', marginBottom: '20px' }}>Visit Us</h2>
             <p style={{ fontSize: '1.2rem', marginBottom: '30px' }}>Thakurpukur, Kolkata, West Bengal</p>
             
-            <div style={{ 
-              width: '250px', height: '250px', background: '#fff', margin: '0 auto 20px', 
-              display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px',
-              padding: '10px'
-            }}>
-              {/* Using your exact QR code name */}
-              <img src="/qr.png.jpeg" alt="Scan to visit" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+            <div style={{ width: '250px', height: '250px', background: '#fff', margin: '0 auto 20px', display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px', padding: '10px' }}>
+              {/* Clean filename */}
+              <img src="/qr.png" alt="Scan to visit" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
             </div>
             <p style={{ color: '#aaa' }}>Scan to open on Google Maps</p>
           </div>
@@ -98,15 +95,6 @@ const tabStyle = (isActive: boolean) => ({
   fontSize: '1.1rem', cursor: 'pointer', borderBottom: isActive ? '2px solid #e63946' : 'none', paddingBottom: '5px'
 })
 
-const cardStyle = {
-  background: '#1a1a1a', padding: '20px', borderRadius: '10px', border: '1px solid #333'
-}
-
-const priceStyle = {
-  color: '#e63946', fontSize: '1.2rem', fontWeight: 'bold' as const
-}
-
-const imgStyle = {
-  width: '100%', height: '200px', objectFit: 'cover' as const,
-  borderRadius: '10px', boxShadow: '0 4px 6px rgba(0,0,0,0.3)'
-}
+const cardStyle = { background: '#1a1a1a', padding: '20px', borderRadius: '10px', border: '1px solid #333' }
+const priceStyle = { color: '#e63946', fontSize: '1.2rem', fontWeight: 'bold' as const }
+const imgStyle = { width: '100%', height: '200px', objectFit: 'cover' as const, borderRadius: '10px', boxShadow: '0 4px 6px rgba(0,0,0,0.3)' }
