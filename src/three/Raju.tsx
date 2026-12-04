@@ -1,135 +1,69 @@
 import { useRef, useEffect } from 'react'
-import { useTexture } from '@react-three/drei'
+import { useFrame } from '@react-three/fiber'
 import * as THREE from 'three'
-import gsap from 'gsap'
 
-export default function ShopExterior({ isInside, timeline }: { isInside: boolean, timeline: React.MutableRefObject<gsap.core.Timeline | null> }) {
-  const shutterRef = useRef<THREE.Group>(null)
-  
-  // FIXED: Using photo5.jpg
-  const billboardTexture = useTexture('/photo5.jpg')
+export default function Raju({ timeline }: { timeline: React.MutableRefObject<any> }) {
+  const groupRef = useRef<THREE.Group>(null)
+  const headRef = useRef<THREE.Group>(null)
+  const leftArmRef = useRef<THREE.Group>(null)
+  const rightArmRef = useRef<THREE.Group>(null)
+  const leftLegRef = useRef<THREE.Group>(null)
+  const rightLegRef = useRef<THREE.Group>(null)
 
   useEffect(() => {
-    if (!timeline.current || !shutterRef.current) return
-
-    timeline.current.to(shutterRef.current.position, {
-      y: 3.5, 
-      duration: 1.5,
-      delay: 0.5,
-      ease: 'power2.inOut',
-    })
+    if (!timeline.current) return
+    if (groupRef.current) {
+      timeline.current.fromTo(groupRef.current.position, { x: 3, z: 0 }, { x: 0, z: -1.5, duration: 2, ease: 'power1.inOut' }, 0.5)
+    }
+    if (rightArmRef.current) {
+      timeline.current.to(rightArmRef.current.rotation, { x: -0.5, duration: 0.5, ease: 'power2.inOut' }, 3)
+      timeline.current.to(rightArmRef.current.rotation, { x: 0.2, duration: 0.3, yoyo: true, repeat: 5, ease: 'power1.inOut' })
+    }
   }, [timeline])
 
+  useFrame((state) => {
+    const t = state.clock.elapsedTime
+    if (headRef.current) {
+      headRef.current.rotation.y = Math.sin(t * 0.5) * 0.1
+      headRef.current.rotation.x = Math.sin(t * 1.5) * 0.05
+    }
+    if (leftArmRef.current) leftArmRef.current.rotation.x = Math.sin(t * 1.5) * 0.05
+    if (groupRef.current && Math.abs(groupRef.current.position.x) > 0.1) {
+      if (leftLegRef.current) leftLegRef.current.rotation.x = Math.sin(t * 10) * 0.5
+      if (rightLegRef.current) rightLegRef.current.rotation.x = Math.sin(t * 10 + Math.PI) * 0.5
+    } else {
+      if (leftLegRef.current) leftLegRef.current.rotation.x = 0
+      if (rightLegRef.current) rightLegRef.current.rotation.x = 0
+    }
+  })
+
   return (
-    <group position={[0, 0, 0]}>
-      
-      {/* Concrete Base */}
-      <mesh position={[0, 0.6, 0]} castShadow receiveShadow>
-        <boxGeometry args={[4, 1.2, 2]} />
-        <meshStandardMaterial color="#8a8a8a" roughness={0.9} />
-      </mesh>
-      
-      {/* Stove Blower Fan */}
-      <mesh position={[-1.2, 0.4, 1.01]} rotation={[Math.PI / 2, 0, 0]}>
-        <cylinderGeometry args={[0.2, 0.2, 0.1, 16]} />
-        <meshStandardMaterial color="#444" metalness={0.8} />
-      </mesh>
-
-      {/* Interior Walls */}
-      <mesh position={[-2, 1.5, -0.5]} receiveShadow>
-        <boxGeometry args={[0.2, 3, 3]} />
-        <meshStandardMaterial color="#d4c3b3" />
-      </mesh>
-      <mesh position={[2, 1.5, -0.5]} receiveShadow>
-        <boxGeometry args={[0.2, 3, 3]} />
-        <meshStandardMaterial color="#d4c3b3" />
-      </mesh>
-      <mesh position={[0, 1.5, -2]} receiveShadow>
-        <boxGeometry args={[4, 3, 0.2]} />
-        <meshStandardMaterial color="#d4c3b3" />
-      </mesh>
-
-      {/* Blue Rolling Shutter */}
-      <group ref={shutterRef} position={[0, 1.5, 0.5]}>
-        {Array.from({ length: 12 }).map((_, i) => (
-          <mesh key={i} position={[0, i * 0.15, 0]} castShadow receiveShadow>
-            <boxGeometry args={[4, 0.14, 0.05]} />
-            <meshStandardMaterial color="#3b82f6" metalness={0.6} roughness={0.4} />
-          </mesh>
-        ))}
+    <group ref={groupRef} position={[0, 0, 0]}>
+      <group position={[0, 0.8, 0]}>
+        <group ref={leftLegRef} position={[-0.2, 0, 0]}><mesh position={[0, -0.4, 0]} castShadow><cylinderGeometry args={[0.12, 0.12, 0.8, 16]} /><meshStandardMaterial color="#1e2a38" roughness={0.8} /></mesh></group>
+        <group ref={rightLegRef} position={[0.2, 0, 0]}><mesh position={[0, -0.4, 0]} castShadow><cylinderGeometry args={[0.12, 0.12, 0.8, 16]} /><meshStandardMaterial color="#1e2a38" roughness={0.8} /></mesh></group>
       </group>
-
-      {/* Blue Awning */}
-      <mesh position={[0, 3, 0.8]} rotation={[0.2, 0, 0]} castShadow>
-        <boxGeometry args={[4.5, 0.1, 1.5]} />
-        <meshStandardMaterial color="#2563eb" metalness={0.5} roughness={0.5} />
-      </mesh>
-
-      {/* Dark Tarp Roof */}
-      <mesh position={[0, 3.4, 0.5]} rotation={[-0.1, 0, 0]} castShadow>
-        <boxGeometry args={[5, 0.1, 2]} />
-        <meshStandardMaterial color="#333333" roughness={1} />
-      </mesh>
-
-      {/* Giant Pepsi Billboard */}
-      {!isInside && (
-        <group>
-          <mesh position={[0, 4.5, 0.2]}>
-            <boxGeometry args={[4.6, 1.6, 0.1]} />
-            <meshStandardMaterial color="#111" />
-          </mesh>
-          <mesh position={[0, 4.5, 0.26]}>
-            <planeGeometry args={[4.5, 1.5]} />
-            <meshStandardMaterial map={billboardTexture} />
-          </mesh>
-        </group>
-      )}
-
-      {/* Marigold Garlands */}
-      <MarigoldGarland position={[-2.1, 2.8, 0.8]} />
-      <MarigoldGarland position={[2.1, 2.8, 0.8]} />
-      
-      {/* Wooden Bench */}
-      <group position={[2.5, 0.3, 1.5]}>
-        <mesh castShadow receiveShadow>
-          <boxGeometry args={[1.5, 0.1, 0.4]} />
-          <meshStandardMaterial color="#5c4033" roughness={0.8} />
-        </mesh>
-        <mesh position={[-0.6, -0.15, 0]}>
-          <boxGeometry args={[0.1, 0.3, 0.3]} />
-          <meshStandardMaterial color="#5c4033" />
-        </mesh>
-        <mesh position={[0.6, -0.15, 0]}>
-          <boxGeometry args={[0.1, 0.3, 0.3]} />
-          <meshStandardMaterial color="#5c4033" />
-        </mesh>
+      <group position={[0, 1.3, 0]}>
+        <mesh castShadow><boxGeometry args={[0.6, 0.7, 0.35]} /><meshStandardMaterial color="#e63946" roughness={0.7} /></mesh>
+        <mesh position={[-0.3, 0.25, 0]}><boxGeometry args={[0.05, 0.1, 0.35]} /><meshStandardMaterial color="#ffffff" /></mesh>
+        <mesh position={[0.3, 0.25, 0]}><boxGeometry args={[0.05, 0.1, 0.35]} /><meshStandardMaterial color="#ffffff" /></mesh>
       </group>
-
-      {/* The Counter */}
-      <mesh position={[-1, 1.2, 1]} castShadow receiveShadow>
-        <boxGeometry args={[2, 0.1, 0.8]} />
-        <meshStandardMaterial color="#2d4a3e" roughness={0.3} metalness={0.1} /> 
-      </mesh>
-
-      {/* Kettle & Pot */}
-      <mesh position={[-1.5, 1.35, 1]}>
-        <cylinderGeometry args={[0.2, 0.2, 0.3, 16]} />
-        <meshStandardMaterial color="#a0a0a0" metalness={0.9} roughness={0.2} />
-      </mesh>
-    </group>
-  )
-}
-
-function MarigoldGarland({ position }: { position: [number, number, number] }) {
-  const colors = ['#ff8c00', '#ffd700', '#ff4500']
-  return (
-    <group position={position}>
-      {Array.from({ length: 8 }).map((_, i) => (
-        <mesh key={i} position={[0, -i * 0.2, 0]} castShadow>
-          <sphereGeometry args={[0.12, 16, 16]} />
-          <meshStandardMaterial color={colors[i % 3]} roughness={0.6} />
-        </mesh>
-      ))}
+      <group ref={leftArmRef} position={[-0.4, 1.5, 0]}>
+        <mesh position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 0.25, 16]} /><meshStandardMaterial color="#e63946" /></mesh>
+        <mesh position={[0, -0.4, 0]} castShadow><cylinderGeometry args={[0.07, 0.07, 0.4, 16]} /><meshStandardMaterial color="#8d5524" roughness={0.6} /></mesh>
+        <mesh position={[0, -0.65, 0]} castShadow><sphereGeometry args={[0.08, 16, 16]} /><meshStandardMaterial color="#8d5524" roughness={0.6} /></mesh>
+      </group>
+      <group ref={rightArmRef} position={[0.4, 1.5, 0]}>
+        <mesh position={[0, -0.1, 0]} castShadow><cylinderGeometry args={[0.1, 0.1, 0.25, 16]} /><meshStandardMaterial color="#e63946" /></mesh>
+        <mesh position={[0, -0.4, 0]} castShadow><cylinderGeometry args={[0.07, 0.07, 0.4, 16]} /><meshStandardMaterial color="#8d5524" roughness={0.6} /></mesh>
+        <mesh position={[0, -0.65, 0]} castShadow><sphereGeometry args={[0.08, 16, 16]} /><meshStandardMaterial color="#8d5524" roughness={0.6} /></mesh>
+      </group>
+      <group ref={headRef} position={[0, 2.0, 0]}>
+        <mesh castShadow><sphereGeometry args={[0.25, 32, 32]} /><meshStandardMaterial color="#8d5524" roughness={0.6} /></mesh>
+        <mesh position={[0, 0.1, 0.05]} castShadow><sphereGeometry args={[0.26, 32, 32, 0, Math.PI * 2, 0, Math.PI / 2]} /><meshStandardMaterial color="#111111" roughness={0.9} /></mesh>
+        <mesh position={[-0.08, 0.05, 0.23]}><sphereGeometry args={[0.02, 16, 16]} /><meshStandardMaterial color="#000000" /></mesh>
+        <mesh position={[0.08, 0.05, 0.23]}><sphereGeometry args={[0.02, 16, 16]} /><meshStandardMaterial color="#000000" /></mesh>
+      </group>
     </group>
   )
 }
