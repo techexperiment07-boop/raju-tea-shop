@@ -47,21 +47,21 @@ export default function UIOverlay({ onClose }: { onClose: () => void }) {
         )}
 
         {activeTab === 'location' && (
-          <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
-            <h2 style={{ fontSize: '2rem', marginBottom: '20px' }}>Visit Us</h2>
-            <p style={{ fontSize: '1.2rem', marginBottom: '30px' }}>Thakurpukur, Kolkata, West Bengal</p>
-            
-            {/* QR Code Placeholder */}
-            <div style={{ 
-              width: '200px', height: '200px', background: '#fff', margin: '0 auto 20px', 
-              display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px'
-            }}>
-              <span style={{ color: '#000', fontWeight: 'bold' }}>QR CODE HERE</span>
-            </div>
-            <p style={{ color: '#aaa' }}>Scan to open on Google Maps</p>
-          </div>
-        )}
-
+  <div style={{ maxWidth: '800px', margin: '0 auto', textAlign: 'center' }}>
+    <h2 style={{ fontSize: '2rem', marginBottom: '20px' }}>Visit Us</h2>
+    <p style={{ fontSize: '1.2rem', marginBottom: '30px' }}>Thakurpukur, Kolkata, West Bengal</p>
+    
+    {/* Real QR Code */}
+    <div style={{ 
+      width: '250px', height: '250px', background: '#fff', margin: '0 auto 20px', 
+      display: 'flex', alignItems: 'center', justifyContent: 'center', borderRadius: '10px',
+      padding: '10px' // Gives the QR code a white border so it scans easily
+    }}>
+      <img src="/qr.png" alt="Scan to visit" style={{ width: '100%', height: '100%', objectFit: 'contain' }} />
+    </div>
+    <p style={{ color: '#aaa' }}>Scan to open on Google Maps</p>
+  </div>
+)}
       </div>
     </div>
   )
