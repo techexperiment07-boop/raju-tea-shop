@@ -55,7 +55,6 @@ export default function App() {
   }
 
   const handleReplay = () => {
-    gsap.killTweensOf(setIsInside)
     timelineRef.current?.restart()
     setIsPlaying(true)
     setHasStarted(true)
@@ -87,7 +86,7 @@ export default function App() {
     <main className="experience">
       <Canvas shadows dpr={[1, 1.75]} camera={{ position: [0, 2, 12], fov: 50 }}>
         <color attach="background" args={['#87CEEB']} />
-        <fog attach="fog" args={['#b9c7c7', 13,  thirty(38)]} />
+        <fog attach="fog" args={['#b9c7c7', 13, 38]} />
         <ambientLight intensity={0.5} />
         <directionalLight position={[10, 10, 5]} intensity={1.5} castShadow shadow-mapSize={[2048, 2048]} />
         <Environment preset="city" background={false} />
@@ -141,8 +140,4 @@ export default function App() {
       )}
     </main>
   )
-}
-
-function thirty(value: number) {
-  return value
 }
